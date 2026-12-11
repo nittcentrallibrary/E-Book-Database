@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover subscribed e-books available through the NIT Tiruchirappalli Central Library.">
+  <meta name="theme-color" content="#102b4e">
+  <title>E-Book Discovery | NIT Tiruchirappalli Central Library</title>
+  <link rel="preconnect" href="https://www.googleapis.com">
+  <link rel="preconnect" href="https://covers.openlibrary.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="NIT Tiruchirappalli Central Library home">
+        <div class="brand-mark">NIT</div>
+        <div><strong>NIT TIRUCHIRAPPALLI</strong><span>CENTRAL LIBRARY · E-BOOK DISCOVERY</span></div>
+      </a>
+      <div class="header-note"><span class="live-dot"></span> Digital collection <b id="headerTotal">3,287</b> records</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">CENTRAL LIBRARY · DIGITAL RESOURCES</div>
+        <h1>Explore knowledge.<br><em>Discover more.</em></h1>
+        <p>Search the subscribed e-book collection of the National Institute of Technology Tiruchirappalli.</p>
+        <div class="search-area">
+          <div class="hero-search">
+            <span class="search-symbol">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search title, author, publisher, ISBN or DOI…" autocomplete="off"
+                   aria-autocomplete="list" aria-controls="searchSuggestions" aria-expanded="false">
+            <button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="Book title suggestions" hidden></div>
+        </div>
+        <div class="search-hint">Search across book titles, authors, publishers, subjects and identifiers</div>
+      <div class="filter-panel hero-filter-panel">
+        <div class="filter-field search-filter"><label for="publisherFilter">PUBLISHER</label><select id="publisherFilter"><option value="">All publishers</option></select></div>
+        <div class="filter-field"><label for="subjectFilter">SUBJECT</label><select id="subjectFilter"><option value="">All subjects</option></select></div>
+        <div class="filter-field year-field"><label for="yearFilter">PUBLICATION YEAR</label><select id="yearFilter"><option value="">All years</option></select></div>
+        <button id="resetFilters" class="reset-button">↺ Reset filters</button>
+      </div>
+      </div>
+      <aside class="daily-shelf" aria-label="Daily featured e-books">
+        <div class="daily-shelf-heading"><div><span class="eyebrow">DAILY DISCOVERY</span><h2>Books to explore</h2></div><span class="daily-date" id="dailyDate"></span></div>
+        <div class="daily-book-viewport" id="dailyBookShelf" tabindex="0" aria-label="Scroll through today's featured books"></div>
+        <div class="shelf-hint">Scroll sideways to explore more books <span aria-hidden="true">→</span></div>
+      </aside>
+    </section>
+
+    <section class="stats-strip" aria-label="Collection overview">
+      <div class="stat"><span class="stat-icon">▤</span><div><strong id="statBooks">3,287</strong><span>E-books in collection</span></div></div>
+      <div class="stat"><span class="stat-icon">◈</span><div><strong id="statPublishers">10</strong><span>Publishers</span></div></div>
+      <div class="stat"><span class="stat-icon">⌕</span><div><strong id="statSubjects">—</strong><span>Subject entries</span></div></div>
+      <div class="stat"><span class="stat-icon">↗</span><div><strong>24 × 7</strong><span>Discovery access</span></div></div>
+    </section>
+
+    <section class="catalogue">
+      <div class="section-heading">
+        <div><div class="eyebrow dark">LIBRARY COLLECTION</div><h2>Find your next resource</h2><p>Browse subscribed titles and open the available publisher or DOI link.</p></div>
+        <div class="results-count" id="resultsCount">Loading collection…</div>
+      </div>
+
+
+
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No matching books found</h3><p>Try another title, author, ISBN or adjust the filters.</p><button id="emptyReset" class="primary-button">Clear all filters</button></div>
+      <div class="pagination"><button id="prevPage" class="page-button" disabled>← Previous</button><span id="pageInfo">Page 1</span><button id="nextPage" class="page-button">Next →</button></div>
+    </section>
+
+    <section class="about-band">
+      <div class="about-symbol">N</div>
+      <div><div class="eyebrow">ABOUT THE COLLECTION</div><h2>Research starts with discovery.</h2><p>This portal brings together subscribed electronic books to support teaching, learning and research at NIT Tiruchirappalli. Availability and full-text access are governed by the respective publisher's subscription and access conditions.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner"><div><strong>NIT TIRUCHIRAPPALLI · CENTRAL LIBRARY</strong><span>E-Book Discovery Portal</span></div><div class="footer-right">For academic and research use · <span id="footerYear"></span></div></div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookModal" hidden>
+    <section class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-cover"><img id="modalCover" alt="Book cover"><div id="modalCoverFallback" class="cover-fallback">NIT<br><small>E-BOOK</small></div></div>
+      <div class="modal-info"><div class="eyebrow dark">E-BOOK DETAILS</div><h2 id="modalTitle"></h2><dl id="modalDetails"></dl><a id="modalAccess" class="primary-button access-button" target="_blank" rel="noopener noreferrer">Access e-book ↗</a><p class="access-note">Access may require an NIT Trichy network connection or institutional authentication, depending on publisher terms.</p></div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
